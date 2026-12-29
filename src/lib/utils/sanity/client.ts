@@ -56,7 +56,9 @@ export async function getProject({ handle }: { handle: string }): Promise<Projec
 
 export async function getAllProjects(): Promise<Project[]> {
   return await client.fetch<Project[]>(`*[_type == "project"]{
-    ...,
+    _id,
+    _updatedAt,
+    isFeatured,
     title,
     description,
     status,
@@ -67,7 +69,7 @@ export async function getAllProjects(): Promise<Project[]> {
       "caption": image.caption,
       "color": image.asset->metadata.palette.lightVibrant.background,
     },
-    "posters": posters[].asset->
+    "posters": posters[].asset->{url}
   }`)
 }
 
@@ -78,24 +80,23 @@ export async function getSettings({
 }): Promise<SiteSettings | null> {
   return await client.fetch<SiteSettings | null>(
     `*[_type == "siteSettings" && hostname == $hostname][0]{
-      ...,
+      title,
+      description,
+      body,
       "links": links[]{
         title,
         href
       },
-      image{
-        asset->
-      },
+      image{asset->{url}},
       "icons": icons[].asset->{
         "src": url,
         alt,
         caption
       },
       founders[]->{
-        ...,
-        image{
-          asset->
-        }
+        name,
+        link,
+        image{asset->{url}}
       }
     }`,
     {
