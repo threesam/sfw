@@ -10,7 +10,9 @@ export const variables = defineEnvVars({
   PRINTFUL_API_ENDPOINT: { schema: optional },
   PRINTFUL_PRIVATE_ACCESS_KEY: { schema: optional },
   PRINTFUL_STORE_ID: { schema: optional },
-  STRIPE_SECRET_KEY: {},
+  // Keep Stripe server-only and resolved at build time, as in Kit 2.
+  // Unit tests that do not load the payment module run without credentials.
+  STRIPE_SECRET_KEY: { static: true, schema: optional },
   SANITY_TOKEN: { schema: optional },
   SENDGRID_API_KEY: { schema: optional },
   SENDGRID_VERIFIED_SENDER: { schema: optional },
