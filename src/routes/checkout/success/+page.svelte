@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types'
-	import { optimize } from '$lib/utils/img'
+	import { optimize } from '#lib/utils/img.ts'
 
 	let { data }: { data: PageData } = $props()
 
@@ -10,6 +10,10 @@
 	// so this URL can't tell a real purchase from a refresh/direct-visit/bot. See
 	// PR "umami tracking robustness" for the session-verified upgrade path.
 </script>
+
+<svelte:head>
+	<title>Order confirmation - Skeleton Flowers and Water</title>
+</svelte:head>
 
 <section class="relative flex h-screen items-center justify-center">
 	<img

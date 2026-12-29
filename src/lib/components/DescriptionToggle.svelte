@@ -1,5 +1,5 @@
 <script>
-	import Icons from '$components/Icons.svelte'
+	import Icons from '#lib/components/Icons.svelte'
 	import { slide } from 'svelte/transition'
 
 	let { title = '', description = '' } = $props()

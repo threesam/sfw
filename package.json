@@ -18,13 +18,17 @@
     "format": "prettier --write ."
   },
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*",
+    "#types": "./src/app.d.ts"
+  },
   "dependencies": {
     "@eslint/js": "10.0.1",
     "@portabletext/svelte": "4.0.1",
     "@sanity/client": "8.18.0",
     "@sendgrid/mail": "8.1.6",
-    "@sveltejs/adapter-vercel": "6.3.5",
-    "@sveltejs/kit": "2.70.4",
+    "@sveltejs/adapter-vercel": "7.0.5",
+    "@sveltejs/kit": "3.7.0",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "26.6.12",

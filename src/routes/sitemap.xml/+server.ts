@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types'
-import { getAllProjects } from '$utils/sanity/client'
-import { getProducts } from '$utils/printful'
-import { canonical } from '$lib/utils/site'
+import { getAllProjects } from '#lib/utils/sanity/client.ts'
+import { getProducts } from '#lib/utils/printful.ts'
+import { canonical } from '#lib/utils/site.ts'
 
 export const prerender = true
 

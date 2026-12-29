@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition'
-	import { track } from '$lib/utils/umami'
-	import { HONEYPOT_FIELD } from '$lib/honeypot'
+	import { track } from '#lib/utils/umami.ts'
+	import { HONEYPOT_FIELD } from '#lib/honeypot.ts'
 
 	let {
 		endpoint = '/api/subscribe',
@@ -71,11 +71,12 @@
 		referral code
 		<input type="text" name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" />
 	</label>
-	<label for="email">
+	<label>
+		<span class="sr-only">Email address</span>
 		<input
 			type="email"
 			name="email"
-			id="email"
+			autocomplete="email"
 			required
 			placeholder="enter email"
 			bind:value={email}
@@ -96,13 +97,15 @@
 	>
 		{status === 'submitting' ? '…' : 'subscribe'}
 	</button>
-	{#if message}
-		<p
-			class={`absolute -bottom-6 left-0 ${darkMode ? 'text-dark' : 'text-light'}`}
-			in:fly={{ x: -30 }}
-			out:fly={{ x: 30 }}
-		>
-			{message}
-		</p>
-	{/if}
+	<div role="status" class="absolute -bottom-6 left-0">
+		{#if message}
+			<p
+				class={darkMode ? 'text-dark' : 'text-light'}
+				in:fly={{ x: -30 }}
+				out:fly={{ x: 30 }}
+			>
+				{message}
+			</p>
+		{/if}
+	</div>
 </form>

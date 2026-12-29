@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition'
 	import { quintInOut } from 'svelte/easing'
-	import { page } from '$app/stores'
-	import { showMenu } from '$store'
-	import type { ProjectLink } from '$types'
+	import { page } from '$app/state'
+	import { showMenu } from '#lib/store.ts'
+	import type { ProjectLink } from '#types'
 
 	let { links = [] as ProjectLink[] }: { links?: ProjectLink[] } = $props()
 
-	let currentRoute = $derived($page.url.pathname)
+	let currentRoute = $derived(page.url.pathname)
 	let clientHeight = $state(0)
 
 	function closeMenu() {
@@ -45,9 +45,8 @@
 				<a
 					href={link.href}
 					onclick={closeMenu}
-					class:active={currentRoute === link.href}
 					class={`font-display rounded-lg text-2xl font-thin text-black hover:opacity-100 ${
-						currentRoute === link.href ? 'opacity-100' : 'opacity-75'
+						currentRoute === link.href ? 'active opacity-100' : 'opacity-75'
 					}`}>{link.title}</a
 				>
 			{/each}

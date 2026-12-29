@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit'
-import { getProject } from '$utils/sanity/client.js'
+import { getProject } from '#lib/utils/sanity/client.ts'
 import type { RouteParams } from './$types'
 
 export async function load({ params }: { params: RouteParams }) {
