@@ -23,7 +23,14 @@ export default defineConfig({
           sizes: [256, 640, 800],
           formats: ['image/avif', 'image/webp'],
           minimumCacheTTL: 2678400,
-          domains: ['files.cdn.printful.com']
+          domains: ['files.cdn.printful.com'],
+          remotePatterns: [
+            {
+              protocol: 'https',
+              hostname: 'cdn.sanity.io',
+              pathname: '/images/4yxngtwt/production/*'
+            }
+          ]
         }
       })
     })

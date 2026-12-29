@@ -20,3 +20,12 @@ export function optimize(
   u.searchParams.set('fit', 'max')
   return u.toString()
 }
+
+// The banner and its film tile often share one square cover. Give them the
+// same mobile URL so the browser can reuse the high-priority banner request.
+export function mobileCover(src: string | null | undefined) {
+  if (__VERCEL_IMAGES__ && src?.startsWith('https://cdn.sanity.io/images/4yxngtwt/production/')) {
+    return `/_vercel/image?url=${encodeURIComponent(src)}&w=640&q=65`
+  }
+  return optimize(src, { w: 640, q: 65 })
+}

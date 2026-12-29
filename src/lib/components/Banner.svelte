@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition'
 	import Image from './Image.svelte'
-	import { optimize } from '#lib/utils/img.ts'
+	import { mobileCover, optimize } from '#lib/utils/img.ts'
 	import { readableOn } from '#lib/utils/contrast.ts'
 
 	let {
@@ -34,7 +34,20 @@
 
 <svelte:head>
 	{#if preloadSrc}
-		<link rel="preload" as="image" href={preloadSrc} fetchpriority="high" />
+		<link
+			rel="preload"
+			as="image"
+			media="(width < 640px)"
+			href={mobileCover(image.src)}
+			fetchpriority="high"
+		/>
+		<link
+			rel="preload"
+			as="image"
+			media="(width >= 640px)"
+			href={preloadSrc}
+			fetchpriority="high"
+		/>
 	{/if}
 </svelte:head>
 
@@ -42,7 +55,7 @@
 	class="relative flex max-h-[94vh] min-h-[70vh] flex-col items-start justify-start gap-0 overflow-hidden lg:flex-row lg:items-end lg:gap-8"
 	style={height ? `height: ${height}` : ''}
 >
-	<Image src={image.src} alt={image.alt} priority width={1600} />
+	<Image src={image.src} alt={image.alt} priority width={1600} mobile={mobileCover(image.src)} />
 	<div class={`bg-gradient-fade absolute inset-0 ${height ? 'hidden' : ''}`}></div>
 	{#if title || description}
 		<div
@@ -57,8 +70,9 @@
 				<a
 					href={handle}
 					class="hover:text-primary inline-block pt-5 underline underline-offset-4 transition-all duration-300 hover:underline-offset-1"
-					>{title ? `Learn more about ${title}` : 'Learn more'}</a
 				>
+					{title ? `Learn more about ${title}` : 'Learn more'}
+				</a>
 			{/if}
 		</div>
 	{/if}
