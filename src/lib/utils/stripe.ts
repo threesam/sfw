@@ -1,7 +1,7 @@
 import Stripe from 'stripe'
-import { STRIPE_SECRET_KEY } from '$env/static/private'
+import { STRIPE_SECRET_KEY } from '$app/env/private'
 import { getId } from './printful'
-import type { PrintfulProduct } from '$types'
+import type { PrintfulProduct } from '#types'
 
 const stripe = new Stripe(STRIPE_SECRET_KEY, {
   apiVersion: '2026-08-26.dahlia'

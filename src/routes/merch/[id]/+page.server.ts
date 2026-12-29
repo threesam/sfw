@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit'
-import { getProduct } from '$utils/printful'
+import { getProduct } from '#lib/utils/printful.ts'
 import type { RouteParams } from './$types'
 
 export async function load({ params }: { params: RouteParams }) {

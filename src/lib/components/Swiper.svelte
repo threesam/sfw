@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Image from '$components/Image.svelte'
-	import Icons from '$components/Icons.svelte'
-	import type { Project } from '$types'
+	import Image from '#lib/components/Image.svelte'
+	import Icons from '#lib/components/Icons.svelte'
+	import type { Project } from '#types'
 	import { onMount, tick } from 'svelte'
-	import { optimize } from '$lib/utils/img'
+	import { optimize } from '#lib/utils/img.ts'
 
 	let { slides = [] as Project[], title = '' }: { slides?: Project[]; title?: string } = $props()
 
@@ -60,7 +60,7 @@
 				class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 			>
 				{#each slides as slide (slide)}
-					{@const { slug, title: slideTitle, image, posters } = slide}
+					{const { slug, title: slideTitle, image, posters } = $derived(slide)}
 					<div class="mb-10 w-[78vw] flex-none snap-start pr-2 sm:w-[44vw] lg:w-[30%]">
 						<a href={`/projects/${slug}`} class="relative block aspect-[3/4] bg-red-500">
 							<div class="absolute inset-0 grayscale">

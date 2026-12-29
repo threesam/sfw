@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit'
-import { getProducts } from '$utils/printful'
+import { getProducts } from '#lib/utils/printful.ts'
 
 export async function load() {
   const products = await getProducts()

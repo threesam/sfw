@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Container, Heading, Html, Hr, Img, Link, Preview, Text } from 'svelte-email'
-	import type { PrintfulOrder, PrintfulShipmentInfo } from '$types'
+	import type { PrintfulOrder, PrintfulShipmentInfo } from '#types'
 
 	let { order, shipment }: { order: PrintfulOrder; shipment: PrintfulShipmentInfo } = $props()
 </script>

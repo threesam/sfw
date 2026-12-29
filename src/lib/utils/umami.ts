@@ -1,4 +1,4 @@
-import type { PrintfulSyncVariant } from '$types'
+import type { PrintfulSyncVariant } from '#types'
 
 // Shared guard so every call site (cart, subscribe, checkout, ...) gets the same
 // "never let analytics break the UI it's attached to" protection in one place.

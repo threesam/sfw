@@ -1,4 +1,4 @@
-import { createCheckoutSession } from '$utils/stripe'
+import { createCheckoutSession } from '#lib/utils/stripe.ts'
 import { error } from '@sveltejs/kit'
 
 export async function POST({ request }: { request: Request }) {
@@ -14,7 +14,7 @@ export async function POST({ request }: { request: Request }) {
     const session = await createCheckoutSession({ origin, items, pathname: safePath })
 
     return new Response(session.url)
-  } catch (e) {
-    throw error(500, e as Error)
+  } catch {
+    error(500, 'Unable to start checkout')
   }
 }

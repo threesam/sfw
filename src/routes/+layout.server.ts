@@ -1,4 +1,4 @@
-import { getSettings } from '$utils/sanity/client'
+import { getSettings } from '#lib/utils/sanity/client.ts'
 import { error } from '@sveltejs/kit'
 
 export async function load() {

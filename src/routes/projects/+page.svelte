@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { PageData } from './$types'
-	import Image from '$lib/components/Image.svelte'
-	import SideBySide from '$lib/components/SideBySide.svelte'
+	import Image from '#lib/components/Image.svelte'
+	import SideBySide from '#lib/components/SideBySide.svelte'
 	import SEO from 'svelte-seo'
-	import JsonLd from '$lib/components/JsonLd.svelte'
-	import { canonical } from '$lib/utils/site'
-	import type { Project } from '$types'
+	import JsonLd from '#lib/components/JsonLd.svelte'
+	import { canonical } from '#lib/utils/site.ts'
+	import type { Project } from '#types'
 
 	let { data }: { data: PageData } = $props()
 
@@ -55,7 +55,7 @@
 
 <div class="hidden grid-cols-2 lg:grid">
 	{#each sortedProjects as project (project)}
-		{@const { title, description, slug, status, image, posters } = project}
+		{const { title, description, slug, status, image, posters } = $derived(project)}
 		<div
 			style="--primary: {image.color}"
 			class="text-light relative mx-auto mb-10 flex aspect-square h-full w-full flex-col items-start"

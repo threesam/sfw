@@ -1,5 +1,5 @@
 import { derived, writable } from 'svelte/store'
-import type { PrintfulSyncVariant } from '$types'
+import type { PrintfulSyncVariant } from '#types'
 
 export type CartItem = PrintfulSyncVariant & { quantity: number }
 

@@ -49,8 +49,8 @@
 {#if links?.length}
 	<div class="flex justify-start gap-5">
 		{#each validLinks as link, i (link)}
-			{@const { href, title } = link}
-			{@const Comp = getIconComponent(title)}
+			{const { href, title } = $derived(link)}
+			{const Comp = $derived(getIconComponent(title))}
 			<a
 				class="transition-all duration-300 hover:scale-95"
 				style={`color: ${color};`}

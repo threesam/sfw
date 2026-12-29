@@ -1,9 +1,12 @@
-import { deleteProduct, upsertProduct } from '$utils/stripe.js'
-import { sendOrderCreatedNotification, sendPackageShippedNotification } from '$utils/sendgrid'
-import { getProduct } from '$utils/printful.js'
+import { deleteProduct, upsertProduct } from '#lib/utils/stripe.ts'
+import {
+  sendOrderCreatedNotification,
+  sendPackageShippedNotification
+} from '#lib/utils/sendgrid.ts'
+import { getProduct } from '#lib/utils/printful.ts'
 import { json } from '@sveltejs/kit'
-import type { PrintfulWebhook } from '$types'
-import { createOrReplacePrintfulProduct } from '$utils/sanity'
+import type { PrintfulWebhook } from '#types'
+import { createOrReplacePrintfulProduct } from '#lib/utils/sanity/index.ts'
 
 export async function POST({ request }: { request: Request }) {
   const { data, type }: PrintfulWebhook = await request.json()

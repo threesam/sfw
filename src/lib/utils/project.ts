@@ -1,4 +1,4 @@
-import type { ProjectStatus } from '$types'
+import type { ProjectStatus } from '#types'
 
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
   'pre-production': 'Pre-Production',
