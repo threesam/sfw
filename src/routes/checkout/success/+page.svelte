@@ -11,6 +11,10 @@
 	// PR "umami tracking robustness" for the session-verified upgrade path.
 </script>
 
+<svelte:head>
+	<title>Order confirmation - Skeleton Flowers and Water</title>
+</svelte:head>
+
 <section class="relative flex h-screen items-center justify-center">
 	<img
 		class="absolute inset-0 mx-auto object-contain opacity-5"

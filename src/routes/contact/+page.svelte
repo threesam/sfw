@@ -117,6 +117,10 @@
 	})
 </script>
 
+<svelte:head>
+	<title>Contact - Skeleton Flowers and Water</title>
+</svelte:head>
+
 <section
 	bind:this={stage}
 	class="relative flex flex-col items-center justify-center"
