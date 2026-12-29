@@ -3,11 +3,14 @@
 	import Icons from '#lib/components/Icons.svelte'
 	import type { Project } from '#types'
 	import { onMount, tick } from 'svelte'
-	import { optimize } from '#lib/utils/img.ts'
+	import { mobileCover, optimize } from '#lib/utils/img.ts'
 
 	let { slides = [] as Project[], title = '' }: { slides?: Project[]; title?: string } = $props()
 
 	let track = $state<HTMLDivElement | null>(null)
+	// Poster art is only revealed on hover. Native lazy loading eagerly
+	// downloads every hidden overlay within a few screens of the carousel.
+	let activePoster = $state<string | null>(null)
 	let isBeginning = $state(true)
 	let isEnd = $state(false)
 
@@ -38,8 +41,10 @@
 			{/if}
 			<a
 				class="hidden underline underline-offset-4 transition-all duration-300 hover:underline-offset-2 lg:block"
-				href="/projects">view all</a
+				href="/projects"
 			>
+				view all
+			</a>
 		</div>
 
 		<div class="relative">
@@ -62,11 +67,16 @@
 				{#each slides as slide (slide)}
 					{const { slug, title: slideTitle, image, posters } = $derived(slide)}
 					<div class="mb-10 w-[78vw] flex-none snap-start pr-2 sm:w-[44vw] lg:w-[30%]">
-						<a href={`/projects/${slug}`} class="relative block aspect-[3/4] bg-red-500">
+						<a
+							href={`/projects/${slug}`}
+							class="relative block aspect-[3/4] bg-red-500"
+							onpointerenter={() => (activePoster = posters?.[0]?.url ?? null)}
+							onfocus={() => (activePoster = posters?.[0]?.url ?? null)}
+						>
 							<div class="absolute inset-0 grayscale">
-								<Image src={image?.src} alt="" width={800} />
+								<Image src={image?.src} alt="" width={800} mobile={mobileCover(image?.src)} />
 							</div>
-							{#if posters?.[0]?.url}
+							{#if posters?.[0]?.url && posters[0].url === activePoster}
 								<span
 									class="absolute inset-0 aspect-[3/4] h-full w-full bg-black opacity-0 hover:opacity-100"
 								>
@@ -74,7 +84,6 @@
 										class="mx-auto h-full object-contain"
 										src={optimize(posters[0].url, { w: 800 })}
 										alt=""
-										loading="lazy"
 										decoding="async"
 										width="600"
 										height="800"
@@ -91,8 +100,9 @@
 					<a
 						href="/projects/"
 						class="absolute inset-0 grid place-content-center text-lg lowercase underline underline-offset-2"
-						>all projects</a
 					>
+						all projects
+					</a>
 				</div>
 			</div>
 
