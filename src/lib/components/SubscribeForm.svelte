@@ -97,13 +97,15 @@
 	>
 		{status === 'submitting' ? '…' : 'subscribe'}
 	</button>
-	{#if message}
-		<p
-			class={`absolute -bottom-6 left-0 ${darkMode ? 'text-dark' : 'text-light'}`}
-			in:fly={{ x: -30 }}
-			out:fly={{ x: 30 }}
-		>
-			{message}
-		</p>
-	{/if}
+	<div role="status" class="absolute -bottom-6 left-0">
+		{#if message}
+			<p
+				class={darkMode ? 'text-dark' : 'text-light'}
+				in:fly={{ x: -30 }}
+				out:fly={{ x: 30 }}
+			>
+				{message}
+			</p>
+		{/if}
+	</div>
 </form>
