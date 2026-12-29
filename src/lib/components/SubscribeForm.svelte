@@ -71,11 +71,12 @@
 		referral code
 		<input type="text" name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" />
 	</label>
-	<label for="email">
+	<label>
+		<span class="sr-only">Email address</span>
 		<input
 			type="email"
 			name="email"
-			id="email"
+			autocomplete="email"
 			required
 			placeholder="enter email"
 			bind:value={email}
