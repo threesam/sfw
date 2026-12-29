@@ -5,8 +5,8 @@ const optional = (value: string | undefined) => value ?? ''
 
 export const variables = defineEnvVars({
   // The Sanity clients run on the server, despite the legacy variable names.
-  PUBLIC_SANITY_PROJECT_ID: {},
-  PUBLIC_SANITY_DATASET: {},
+  PUBLIC_SANITY_PROJECT_ID: { schema: optional },
+  PUBLIC_SANITY_DATASET: { schema: optional },
   PRINTFUL_API_ENDPOINT: { schema: optional },
   PRINTFUL_PRIVATE_ACCESS_KEY: { schema: optional },
   PRINTFUL_STORE_ID: { schema: optional },
