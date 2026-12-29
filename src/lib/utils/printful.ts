@@ -6,6 +6,10 @@ import {
 import type { PrintfulProduct, PrintfulSyncProduct, PrintfulSyncVariant } from '#types'
 
 export async function fetchPrintful(endpoint: string) {
+  if (!PRINTFUL_API_ENDPOINT || !PRINTFUL_PRIVATE_ACCESS_KEY) {
+    throw new Error('Printful is not configured')
+  }
+
   const res = await fetch(PRINTFUL_API_ENDPOINT + endpoint, {
     headers: {
       Authorization: 'Bearer ' + PRINTFUL_PRIVATE_ACCESS_KEY,

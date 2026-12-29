@@ -7,8 +7,8 @@ export const variables = defineEnvVars({
   // The Sanity clients run on the server, despite the legacy variable names.
   PUBLIC_SANITY_PROJECT_ID: {},
   PUBLIC_SANITY_DATASET: {},
-  PRINTFUL_API_ENDPOINT: {},
-  PRINTFUL_PRIVATE_ACCESS_KEY: {},
+  PRINTFUL_API_ENDPOINT: { schema: optional },
+  PRINTFUL_PRIVATE_ACCESS_KEY: { schema: optional },
   PRINTFUL_STORE_ID: { schema: optional },
   STRIPE_SECRET_KEY: {},
   SANITY_TOKEN: { schema: optional },
