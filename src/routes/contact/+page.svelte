@@ -120,6 +120,8 @@
 
 <Seo title="Contact - Skeleton Flowers and Water" />
 
+<h1 class="sr-only">Contact</h1>
+
 <section
 	bind:this={stage}
 	class="relative flex flex-col items-center justify-center"

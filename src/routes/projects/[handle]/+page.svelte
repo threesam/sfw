@@ -103,12 +103,12 @@
 
 				<ul class="mb-32">
 					{#each project.cast as castMember (castMember)}
-						<li class="grid grid-cols-2 gap-3 items-center text-left mb-2">
+						<li class="grid grid-cols-2 gap-3 items-center text-left wrap-anywhere mb-2">
 							<span class="text-right text-gray-300 text-base">{castMember.castname}</span>
 
 							{#if castMember.name && castMember.link}
 								<a
-									class="border-primary hover:text-primary h-max w-max border-b transition-all duration-300 hover:border-transparent hover:tracking-wider"
+									class="border-primary hover:text-primary h-max w-fit border-b transition-all duration-300 hover:border-transparent hover:tracking-wider"
 									href={castMember.link}>{castMember.name}</a
 								>
 							{:else}
@@ -124,12 +124,12 @@
 
 				<ul>
 					{#each project.crew as crewMember (crewMember)}
-					<li class="grid grid-cols-2 gap-3 items-center text-left mb-2">
+					<li class="grid grid-cols-2 gap-3 items-center text-left wrap-anywhere mb-2">
 						<span class="text-right text-gray-300 text-base">{crewMember.role}</span>
 
 							{#if crewMember.name && crewMember.link}
 								<a
-									class="border-primary hover:text-primary h-max w-max border-b transition-all duration-300 hover:border-transparent hover:tracking-wider"
+									class="border-primary hover:text-primary h-max w-fit border-b transition-all duration-300 hover:border-transparent hover:tracking-wider"
 									href={crewMember.link}>{crewMember.name}</a
 								>
 							{:else}

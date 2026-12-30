@@ -67,30 +67,34 @@
 				{#each slides as slide (slide)}
 					{const { slug, title: slideTitle, image, posters } = $derived(slide)}
 					<div class="mb-10 w-[78vw] flex-none snap-start pr-2 sm:w-[44vw] lg:w-[30%]">
+						<!-- The track clips an outside ring and the cover paints over an inside
+						     one, so the ring is drawn on top: light over dark, for any cover. -->
 						<a
 							href={`/projects/${slug}`}
-							class="relative block aspect-[3/4] bg-red-500"
+							class="group relative block focus-visible:outline-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:border-2 focus-visible:after:border-white focus-visible:after:shadow-[inset_0_0_0_2px_black]"
 							onpointerenter={() => (activePoster = posters?.[0]?.url ?? null)}
 							onfocus={() => (activePoster = posters?.[0]?.url ?? null)}
 						>
-							<div class="absolute inset-0 grayscale">
-								<Image src={image?.src} alt="" width={800} mobile={mobileCover(image?.src)} />
+							<div class="relative aspect-[3/4] bg-red-500">
+								<div class="absolute inset-0 grayscale">
+									<Image src={image?.src} alt="" width={800} mobile={mobileCover(image?.src)} />
+								</div>
+								{#if posters?.[0]?.url && posters[0].url === activePoster}
+									<span
+										class="absolute inset-0 aspect-[3/4] h-full w-full bg-black opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+									>
+										<img
+											class="mx-auto h-full object-contain"
+											src={optimize(posters[0].url, { w: 800 })}
+											alt=""
+											decoding="async"
+											width="600"
+											height="800"
+										/>
+									</span>
+								{/if}
 							</div>
-							{#if posters?.[0]?.url && posters[0].url === activePoster}
-								<span
-									class="absolute inset-0 aspect-[3/4] h-full w-full bg-black opacity-0 hover:opacity-100"
-								>
-									<img
-										class="mx-auto h-full object-contain"
-										src={optimize(posters[0].url, { w: 800 })}
-										alt=""
-										decoding="async"
-										width="600"
-										height="800"
-									/>
-								</span>
-							{/if}
-							<h3 class="h-full py-5 text-center text-xl">{slideTitle}</h3>
+							<h3 class="pt-3 text-center text-xl">{slideTitle}</h3>
 						</a>
 					</div>
 				{/each}
