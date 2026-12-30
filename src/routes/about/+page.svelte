@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Image from '#lib/components/Image.svelte'
 	import PortableText from '#lib/components/PortableText.svelte'
-	import SEO from 'svelte-seo'
+	import Seo from '#lib/components/Seo.svelte'
 	import type { PageData } from './$types'
 	import type { InputValue } from '@portabletext/svelte'
 	import { optimize } from '#lib/utils/img.ts'
@@ -10,7 +10,7 @@
 	let settings = $derived(data.body.settings)
 </script>
 
-<SEO
+<Seo
 	title="About - Skeleton Flowers and Water"
 	description={settings?.description}
 />

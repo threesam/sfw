@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types'
 	import { page } from '$app/state'
+	import Seo from '#lib/components/Seo.svelte'
 	import Banner from '#lib/components/Banner.svelte'
 	import Swiper from '#lib/components/Swiper.svelte'
 	import SubscribeForm from '#lib/components/SubscribeForm.svelte'
@@ -15,6 +16,8 @@
 	const featuredProject = projects.find(({ isFeatured }) => isFeatured) ?? projects[0]
 	const visibleProjects = projects.filter(({ status }) => status !== 'pre-production')
 </script>
+
+<Seo title="Skeleton Flowers and Water" />
 
 <Banner {...featuredProject} path="/projects/" />
 
