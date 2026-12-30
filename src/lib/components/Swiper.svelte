@@ -67,9 +67,11 @@
 				{#each slides as slide (slide)}
 					{const { slug, title: slideTitle, image, posters } = $derived(slide)}
 					<div class="mb-10 w-[78vw] flex-none snap-start pr-2 sm:w-[44vw] lg:w-[30%]">
+						<!-- The track clips an outside ring and the cover paints over an inside
+						     one, so the ring is drawn on top: light over dark, for any cover. -->
 						<a
 							href={`/projects/${slug}`}
-							class="group block"
+							class="group relative block focus-visible:outline-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:border-2 focus-visible:after:border-white focus-visible:after:shadow-[inset_0_0_0_2px_black]"
 							onpointerenter={() => (activePoster = posters?.[0]?.url ?? null)}
 							onfocus={() => (activePoster = posters?.[0]?.url ?? null)}
 						>
