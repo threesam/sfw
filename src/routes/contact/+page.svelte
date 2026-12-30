@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types'
+	import Seo from '#lib/components/Seo.svelte'
 	import { fade } from 'svelte/transition'
 	import SubscribeForm from '#lib/components/SubscribeForm.svelte'
 	import SocialLinks from '#lib/components/SocialLinks.svelte'
@@ -117,9 +118,7 @@
 	})
 </script>
 
-<svelte:head>
-	<title>Contact - Skeleton Flowers and Water</title>
-</svelte:head>
+<Seo title="Contact - Skeleton Flowers and Water" />
 
 <section
 	bind:this={stage}

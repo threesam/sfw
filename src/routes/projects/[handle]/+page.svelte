@@ -3,7 +3,7 @@
 	import SocialLinks from '#lib/components/SocialLinks.svelte'
 	import JsonLd from '#lib/components/JsonLd.svelte'
 	import { PortableText, type InputValue } from '@portabletext/svelte'
-	import SEO from 'svelte-seo'
+	import Seo from '#lib/components/Seo.svelte'
 	import { page } from '$app/state'
 	import type { Project } from '#types'
 	import { optimize } from '#lib/utils/img.ts'
@@ -54,16 +54,11 @@
 </script>
 
 {#if project}
-	<SEO
+	<Seo
 		title={`${project.title} - Skeleton Flowers and Water`}
 		description={project.description}
-		openGraph={{
-			title: project.title,
-			description: project.description,
-			url: pageUrl,
-			type: 'video.movie',
-			images: ogImage ? [{ url: ogImage }] : [],
-		}}
+		image={ogImage}
+		type="video.movie"
 	/>
 
 	{#if movieLd}

@@ -6,7 +6,7 @@
 	import { trackCart } from '#lib/utils/umami.ts'
 	import DescriptionToggle from '#lib/components/DescriptionToggle.svelte'
 	import JsonLd from '#lib/components/JsonLd.svelte'
-	import SEO from 'svelte-seo'
+	import Seo from '#lib/components/Seo.svelte'
 	import { canonical } from '#lib/utils/site.ts'
 	import type { PrintfulSyncVariant } from '#types'
 	import { optimize } from '#lib/utils/img.ts'
@@ -91,14 +91,10 @@
 	})
 </script>
 
-<SEO
+<Seo
 	title={`${product.name} - Skeleton Flowers and Water`}
 	description={`${product.name}. Limited apparel from Skeleton Flowers and Water.`}
-	openGraph={{
-		title: product.name,
-		type: 'website',
-		images: product.thumbnail_url ? [{ url: product.thumbnail_url }] : [],
-	}}
+	image={product.thumbnail_url}
 />
 
 <JsonLd data={productLd} />

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types'
+	import Seo from '#lib/components/Seo.svelte'
 	import { optimize } from '#lib/utils/img.ts'
 
 	let { data }: { data: PageData } = $props()
@@ -11,9 +12,7 @@
 	// PR "umami tracking robustness" for the session-verified upgrade path.
 </script>
 
-<svelte:head>
-	<title>Order confirmation - Skeleton Flowers and Water</title>
-</svelte:head>
+<Seo title="Order confirmation - Skeleton Flowers and Water" noindex />
 
 <section class="relative flex h-screen items-center justify-center">
 	<img

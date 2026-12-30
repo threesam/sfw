@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types'
-	import SEO from 'svelte-seo'
+	import Seo from '#lib/components/Seo.svelte'
 	import JsonLd from '#lib/components/JsonLd.svelte'
 	import { canonical } from '#lib/utils/site.ts'
 	import ProductTile from '#lib/components/ProductTile.svelte'
@@ -21,7 +21,7 @@
 	}
 </script>
 
-<SEO
+<Seo
 	title="Merch - Skeleton Flowers and Water"
 	description="Shirts, beanies, stickers and the rest, from Skeleton Flowers and Water."
 />

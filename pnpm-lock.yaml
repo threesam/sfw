@@ -68,9 +68,6 @@ importers:
       svelte-email:
         specifier: 0.0.4
         version: 0.0.4
-      svelte-seo:
-        specifier: 2.0.0
-        version: 2.0.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -1707,9 +1704,6 @@ packages:
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  schema-dts@1.1.5:
-    resolution: {integrity: sha512-RJr9EaCmsLzBX2NDiO5Z3ux2BVosNZN5jo0gWgsyKvxKIUL5R3swNvoorulAeL9kLB0iTSX7V6aokhla2m7xbg==}
-
   selderee@0.11.0:
     resolution: {integrity: sha512-5TF+l7p4+OsnP8BCCvSyZiSPc4x4//p5uPwK8TCnVPJYRmU2aYKMpOXvw8zM5a5JvuuCGN1jmsMwuU2W02ukfA==}
 
@@ -1776,11 +1770,6 @@ packages:
 
   svelte-email@0.0.4:
     resolution: {integrity: sha512-v3lMKxz6aaNdFstERH5r7BMTrxw0JWTPcc0Gubjcd8l++uyiol53tCk9INfMgMV4EyZy7WFOs24uurt4pxpMjQ==}
-
-  svelte-seo@2.0.0:
-    resolution: {integrity: sha512-taLhDc7tqxKLhUlVEqzK4McowtQtmCtyJFs4cuH68rBWJF9TYBpIkjWQM6mnOIu9Zxq9jqMO+EvRqiNK4TzADw==}
-    peerDependencies:
-      svelte: '5'
 
   svelte@3.59.2:
     resolution: {integrity: sha512-vzSyuGr3eEoAtT/A6bmajosJZIUWySzY2CzB3w2pgPvnkUjGqlDnsNnA0PMO+mMAhuyMul6C2uuZzY6ELSkzyA==}
@@ -3388,8 +3377,6 @@ snapshots:
       '@parcel/watcher': 2.6.0
     optional: true
 
-  schema-dts@1.1.5: {}
-
   selderee@0.11.0:
     dependencies:
       parseley: 0.12.1
@@ -3456,11 +3443,6 @@ snapshots:
       html-to-text: 9.0.5
       pretty: 2.0.0
       svelte: 3.59.2
-
-  svelte-seo@2.0.0(svelte@5.63.0(@typescript-eslint/types@8.79.0)):
-    dependencies:
-      schema-dts: 1.1.5
-      svelte: 5.63.0(@typescript-eslint/types@8.79.0)
 
   svelte@3.59.2: {}
 
