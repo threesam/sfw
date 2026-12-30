@@ -4,7 +4,7 @@ import type { RouteParams } from './$types'
 
 export async function load({ params }: { params: RouteParams }) {
   const { id } = params
-  const product = await getProduct({ id })
+  const product = /^\d+$/.test(id) ? await getProduct({ id }) : null
 
   if (product) {
     return {
