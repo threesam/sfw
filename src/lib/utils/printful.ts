@@ -23,11 +23,15 @@ export async function fetchPrintful(endpoint: string) {
 export async function getProducts() {
   const { result }: { result: PrintfulSyncProduct[] } = await fetchPrintful('/store/products')
 
-  return await Promise.all(result.map((product) => getProduct({ id: product.id })))
+  const products = await Promise.all(result.map((product) => getProduct({ id: product.id })))
+  return products.filter((product) => product !== null)
 }
 
+/** null when Printful has no such product. Any other failure is not "missing". */
 export async function getProduct({ id }: { id: string | number }) {
-  const { result } = await fetchPrintful(`/store/products/${id}`)
+  const { code, result } = await fetchPrintful(`/store/products/${id}`)
+  if (code === 404) return null
+
   const {
     sync_product,
     sync_variants

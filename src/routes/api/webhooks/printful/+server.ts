@@ -36,6 +36,7 @@ export async function POST({ request }: { request: Request }) {
     const product = await getProduct({
       id: data.sync_product.id
     })
+    if (!product) return json({ res: 'product no longer exists' })
 
     let sanityRes
     let stripeRes
