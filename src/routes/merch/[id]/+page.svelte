@@ -109,7 +109,7 @@
 			<img
 				class="bg-gradient-to-tr from-slate-700 md:w-2/3"
 				src={optimize(product.thumbnail_url, { w: 800 })}
-				alt="product - {product.name}"
+				alt={product.name}
 				width="800"
 				height="800"
 				fetchpriority="high"
