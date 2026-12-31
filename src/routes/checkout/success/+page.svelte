@@ -1,15 +1,25 @@
 <script lang="ts">
+	import { onMount } from 'svelte'
 	import type { PageData } from './$types'
 	import Seo from '#lib/components/Seo.svelte'
 	import { optimize } from '#lib/utils/img.ts'
+	import { track } from '#lib/utils/umami.ts'
 
 	let { data }: { data: PageData } = $props()
 
-	const { settings } = data.body
+	let settings = $derived(data.body.settings)
 
-	// ponytail: deliberately untracked — success_url (stripe.ts) has no session_id,
-	// so this URL can't tell a real purchase from a refresh/direct-visit/bot. See
-	// PR "umami tracking robustness" for the session-verified upgrade path.
+	// The server checked with Stripe that this order was paid. Count it on arrival
+	// only, not on refresh or back.
+	onMount(() => {
+		const order = data.order
+		const [nav] = performance.getEntriesByType('navigation')
+		if (!order || (nav as PerformanceNavigationTiming | undefined)?.type !== 'navigate') return
+		const send = () => track('purchase', order)
+		// The tracker loads separately and may not be ready yet.
+		if (window.umami) send()
+		else window.addEventListener('load', send, { once: true })
+	})
 </script>
 
 <Seo title="Order confirmation - Skeleton Flowers and Water" noindex />
