@@ -42,8 +42,23 @@ export async function createCheckoutSession({
     shipping_address_collection: {
       allowed_countries: ['US']
     },
-    success_url: `${origin}/checkout/success`
+    success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`
   })
+}
+
+/** What was paid, or null when Stripe does not know the session or it is unpaid. */
+export async function getPaidOrder(sessionId: string | null) {
+  if (!sessionId?.startsWith('cs_')) return null
+  try {
+    const session = await stripe.checkout.sessions.retrieve(sessionId)
+    if (session.payment_status === 'unpaid') return null
+    return {
+      value: (session.amount_total ?? 0) / 100,
+      currency: (session.currency ?? 'usd').toUpperCase()
+    }
+  } catch {
+    return null
+  }
 }
 
 export async function upsertProduct({ product }: { product: PrintfulProduct }) {
