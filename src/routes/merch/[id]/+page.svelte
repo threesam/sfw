@@ -63,30 +63,48 @@
 		}
 	})
 
+	// One group, one Product per size: the sizes share this page but each has its own
+	// price, sku and ?v= address. Shipping and returns restate what the page says below.
 	let productLd = $derived.by(() => {
 		const pageUrl = canonical(page.url.pathname)
-		const offers = variants
-			.map((v) => {
-				const price = Number(v.retail_price)
-				if (!Number.isFinite(price)) return null
-				return {
-					'@type': 'Offer' as const,
-					sku: v.sku,
-					price,
-					priceCurrency: v.currency ?? 'USD',
-					availability: 'https://schema.org/InStock',
-					url: `${pageUrl}?v=${v.id}`,
-				}
-			})
-			.filter((o): o is NonNullable<typeof o> => o !== null)
+		const description = `${product.name}. Limited apparel from Skeleton Flowers and Water.`
 		return {
-			'@type': 'Product',
+			'@type': 'ProductGroup',
+			productGroupID: String(product.id),
 			name: product.name,
-			description: `${product.name}. Limited apparel from Skeleton Flowers and Water.`,
-			image: product.thumbnail_url,
+			description,
+			url: pageUrl,
 			brand: { '@type': 'Brand', name: 'Skeleton Flowers and Water' },
 			category: 'Apparel',
-			offers,
+			variesBy: ['https://schema.org/size'],
+			hasVariant: variants
+				.filter((v) => Number.isFinite(Number(v.retail_price)))
+				.map((v) => ({
+					'@type': 'Product',
+					sku: v.sku,
+					name: v.name,
+					description,
+					image: product.thumbnail_url,
+					size: getSize(v),
+					offers: {
+						'@type': 'Offer',
+						price: Number(v.retail_price),
+						priceCurrency: v.currency ?? 'USD',
+						availability: 'https://schema.org/InStock',
+						itemCondition: 'https://schema.org/NewCondition',
+						url: `${pageUrl}?v=${v.id}`,
+						shippingDetails: {
+							'@type': 'OfferShippingDetails',
+							shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
+							shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
+						},
+						hasMerchantReturnPolicy: {
+							'@type': 'MerchantReturnPolicy',
+							applicableCountry: 'US',
+							returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+						},
+					},
+				})),
 		}
 	})
 </script>
